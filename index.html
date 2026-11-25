@@ -716,12 +716,13 @@ td{padding:12px;font-size:13px;border-bottom:1px solid #E2E8F0;}
     </div>
     <div id="treasurer-ingiza" style="display:none;">
       <div class="card"><div class="card-title">➕ Ingiza Mchango wa Muumini</div><div id="contrib-alert"></div>
-        <div class="fg"><label>Chagua Muumini</label><select class="fsel" id="contrib-member"></select></div>
+        <div class="fg"><label>Mchango wa</label><select class="fsel" id="contrib-kind" onchange="el('contrib-member').value='';fillContribMembers()"><option value="mzima">👤 Mtu Mzima</option><option value="mtoto">🧒 Mtoto</option></select></div>
+        <div class="fg"><label id="contrib-member-label">Chagua Muumini</label><select class="fsel" id="contrib-member"></select></div>
         <div class="fg"><label>Aina ya Mchango</label><select class="fsel" id="contrib-type"></select></div>
         <div class="fg"><label>Tarehe</label><input type="date" class="fi" id="contrib-date"></div>
         <div class="fg"><label>Kiasi (TZS)</label><input type="number" class="fi" id="contrib-amount"></div>
         <div class="fg"><label>Maelezo (hiari)</label><input type="text" class="fi" id="contrib-note"></div>
-        <button class="btn btn-primary btn-block" onclick="addContribution()">💾 Hifadhi (Tuma kwa Mchungaji)</button>
+        <button class="btn btn-primary btn-block" onclick="addContribution()">💾 Hifadhi Mchango</button>
       </div>
     </div>
     <div id="treasurer-jumla" style="display:none;">
@@ -1019,7 +1020,7 @@ td{padding:12px;font-size:13px;border-bottom:1px solid #E2E8F0;}
       <div id="treasurer-fedha-content"></div>
     </div>
     <div id="treasurer-ujenzi" style="display:none;"><div id="treasurer-ujenzi-content"></div></div>
-    <div id="treasurer-historia" style="display:none;"><div class="card"><div class="card-title">📋 Historia ya Michango</div><div class="table-wrapper"><table><thead><tr><th>Muumini</th><th>Aina</th><th>Kiasi</th><th>Tarehe</th><th>Hali</th></tr></thead><tbody id="history-list"></tbody></table></div></div></div>
+    <div id="treasurer-historia" style="display:none;"><div class="card"><div class="card-title">📋 Historia ya Michango</div><div class="table-wrapper"><table><thead><tr><th>Muumini</th><th>Aina</th><th>Kiasi</th><th>Tarehe</th><th>Hali</th><th>Vitendo</th></tr></thead><tbody id="history-list"></tbody></table></div></div></div>
     <div id="treasurer-waumini" style="display:none;">
       <div class="card">
         <div class="card-title">➕ Ongeza Muumini Mpya (moja kwa moja, bila idhini)</div>
@@ -1029,6 +1030,19 @@ td{padding:12px;font-size:13px;border-bottom:1px solid #E2E8F0;}
         <div class="fg"><label>Jinsia</label><select class="fsel" id="ta-jinsia"><option>Kiume</option><option>Kike</option></select></div>
         <div class="fg"><label>Barua Pepe (hiari)</label><input type="email" class="fi" id="ta-email"></div>
         <button class="btn btn-primary btn-block" onclick="treasurerAddMember()">➕ Ongeza Muumini</button>
+      </div>
+      <div class="card">
+        <div class="card-title">🧒 Ongeza Mtoto (moja kwa moja)</div>
+        <div id="treasurer-add-child-alert"></div>
+        <div class="fg"><label>Jina Kamili la Mtoto</label><input type="text" class="fi" id="tc-jina"></div>
+        <div class="fg"><label>Jinsia</label><select class="fsel" id="tc-jinsia"><option>Kiume</option><option>Kike</option></select></div>
+        <div class="fg"><label>Jina la Mlezi/Mzazi (hiari)</label><input type="text" class="fi" id="tc-mlezi"></div>
+        <div class="fg"><label>Simu ya Mlezi (hiari)</label><input type="tel" class="fi" id="tc-simu" placeholder="0712345678"></div>
+        <button class="btn btn-primary btn-block" onclick="treasurerAddChild()">➕ Ongeza Mtoto</button>
+      </div>
+      <div class="card">
+        <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;"><span>🧒 Watoto (<span id="tc-count">0</span>)</span><input type="text" class="fi" id="tc-search" placeholder="🔍 Tafuta..." oninput="renderTreasurerWatoto()" style="width:180px;margin-bottom:0;font-size:13px;"></div>
+        <div class="table-wrapper"><table><thead><tr><th>#</th><th>Mtoto</th><th>Mlezi</th><th>Jumla ya Michango</th><th></th></tr></thead><tbody id="treasurer-watoto-list"></tbody></table></div>
       </div>
       <div class="card"><div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:8px;"><span>👥 Orodha ya Waumini</span><div style="display:flex;gap:6px;"><button class="btn btn-sm" style="background:#25D366;color:white;" onclick="openBulkMsgModal()">💬 Ujumbe kwa Wote</button><button class="btn btn-sm btn-gold" onclick="openSundayReminderModal()">🔔 Kumbusha Ibada</button><button class="btn btn-sm btn-green" onclick="downloadWauminiCSV('treasurer')">⬇ Pakua Orodha</button></div></div><div class="fg" style="margin-bottom:12px;"><input type="text" class="fi" id="treasurer-waumini-search" placeholder="🔍 Tafuta jina la muumini..." oninput="filterTreasurerWaumini()" style="margin-bottom:0;"></div><div class="table-wrapper"><table><thead><tr><th>#</th><th>Jina</th><th>Simu</th><th>Namba</th><th>Jinsia</th><th>Hali</th><th style="text-align:center;">Ujumbe</th></tr></thead><tbody id="treasurer-members-list"></tbody></table></div><div id="treasurer-waumini-count" style="font-size:12px;color:#6B7280;margin-top:8px;padding-top:8px;border-top:1px solid #E2E8F0;text-align:right;"></div></div>
     </div>
@@ -1297,6 +1311,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // ==================== GLOBAL STATE ====================
 let currentUser = null;
 let currentRole = "";
+let allWatoto = [];
 let allMembers = [], allContributions = [], allContributionTypes = [], allAnnouncements = [], allApprovals = [], allExpenses = [], allRequests = [], allJumla = [];
 let allSundaySchool = [], allWanafunzi = [], allWageni = [];
 let allAhadi = [], allAhadiMalipo = [];
@@ -1325,6 +1340,7 @@ function closeModal() { el('modal').classList.remove('open'); }
 function openModal(title, body) { el('modal-title').innerHTML = title; el('modal-body').innerHTML = body; el('modal').classList.add('open'); }
 function formatDate(d) { if (!d) return '—'; try { return new Date(d + 'T00:00:00').toLocaleDateString('sw'); } catch(e) { return d; } }
 function formatMoney(n) { return 'TZS ' + (n || 0).toLocaleString() + '/='; }
+function memberById(id) { return allMembers.find(m => m.id == id) || allWatoto.find(m => m.id == id); }
 function generateMemberNumber() { return 'MAC' + Date.now().toString().slice(-6) + Math.random().toString(36).substr(2, 3).toUpperCase(); }
 
 // Mweka Hazina anaweza kuongeza muumini moja kwa moja — hali: 'hai'
@@ -1409,7 +1425,8 @@ async function loadAllData(silent = false) {
       db.from('jumla_ibada').select('*').order('tarehe', { ascending: false }),
       db.from('kanisa_settings').select('*').limit(1)
     ]);
-    allMembers = members || [];
+    allMembers = (members || []).filter(m => !m.ni_mtoto);
+    allWatoto = (members || []).filter(m => m.ni_mtoto);
     allContributions = contribs || [];
     allContributionTypes = (types && types.length > 0) ? types : [];
     allAnnouncements = anns || [];
@@ -1854,9 +1871,10 @@ function memberTab(tab) {
 
 // ==================== PASTOR DASHBOARD ====================
 function loadPastorDashboard() {
+  purgeRejectedRecords();
   const pending = allApprovals.filter(a => a.hali === 'pending');
   el('pending-count').textContent = pending.length;
-  const recentDonePastor = allApprovals.filter(a => (a.hali === 'approved' || a.hali === 'rejected') && a.tarehe_approval && a.tarehe_approval >= new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10));
+  const recentDonePastor = allApprovals.filter(a => a.hali === 'approved' && a.idhiniwa_na !== 'Mweka Hazina' && a.tarehe_approval && a.tarehe_approval >= new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10));
   let pendingHtml = '';
   if (pending.length === 0 && recentDonePastor.length === 0) {
     pendingHtml = '<div class="card" style="text-align:center;padding:40px;">🎉 Hakuna kinachosubiri idhini yako</div>';
@@ -1920,7 +1938,7 @@ async function rejectItem(id) {
   } else if (ap.aina === 'announcement') {
     await db.from('matangazo').update({ hali: 'rejected' }).eq('approval_id', id);
   }
-  await loadAllData(); loadPastorDashboard(); toast('❌ Imekataliwa');
+  _purgedRejected = false; await loadAllData(); loadPastorDashboard(); toast('❌ Imekataliwa');
 }
 
 async function secretaryApproveItem(id) {
@@ -1954,12 +1972,12 @@ async function secretaryRejectItem(id) {
   } else if (ap.aina === 'announcement') {
     await db.from('matangazo').update({ hali: 'rejected' }).eq('approval_id', id);
   }
-  await loadAllData(); loadSecretaryDashboard(); renderSecretaryIdhini(); toast('❌ Imekataliwa');
+  _purgedRejected = false; await loadAllData(); loadSecretaryDashboard(); renderSecretaryIdhini(); toast('❌ Imekataliwa');
 }
 
 function renderSecretaryIdhini() {
   const pending = allApprovals.filter(a => a.hali === 'pending');
-  const recentDone = allApprovals.filter(a => (a.hali === 'approved' || a.hali === 'rejected') && a.tarehe_approval && a.tarehe_approval >= new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10));
+  const recentDone = allApprovals.filter(a => a.hali === 'approved' && a.idhiniwa_na !== 'Mweka Hazina' && a.tarehe_approval && a.tarehe_approval >= new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10));
   const container = el('sec-idhini-list');
   if (!container) return;
   let html = '';
@@ -2036,6 +2054,7 @@ function pastorTab(tab) {
 
 // ==================== SECRETARY DASHBOARD ====================
 function loadSecretaryDashboard() {
+  purgeRejectedRecords();
   const pendingRegs = allRequests.filter(r => r.aina === 'registration' && r.hali === 'pending');
   el('reg-pending-count').textContent = pendingRegs.length;
   const pendingFinancial = allApprovals.filter(a => a.hali === 'pending');
@@ -2101,8 +2120,21 @@ function secretaryTab(tab) {
 }
 
 // ==================== TREASURER DASHBOARD ====================
+function fillContribMembers() {
+  const sel = el('contrib-member'); if (!sel) return;
+  const kind = el('contrib-kind') ? el('contrib-kind').value : 'mzima';
+  const prev = sel.value;
+  if (kind === 'mtoto') {
+    sel.innerHTML = '<option value="">— Chagua mtoto —</option>' + allWatoto.map(m => `<option value="${m.id}">${m.jina_kamili}${m.jina_mlezi ? ' — mlezi: ' + m.jina_mlezi : ''}</option>`).join('');
+  } else {
+    sel.innerHTML = '<option value="">— Chagua muumini —</option>' + allMembers.filter(m => m.hali === 'hai').map(m => `<option value="${m.id}">${m.jina_kamili} (${m.namba_muumini})</option>`).join('');
+  }
+  if (prev && Array.from(sel.options).some(o => o.value === prev)) sel.value = prev;
+  const lbl = el('contrib-member-label'); if (lbl) lbl.textContent = kind === 'mtoto' ? 'Chagua Mtoto' : 'Chagua Muumini';
+}
 function loadTreasurerDashboard() {
-  el('contrib-member').innerHTML = '<option value="">— Chagua muumini —</option>' + allMembers.filter(m => m.hali === 'hai').map(m => `<option value="${m.id}">${m.jina_kamili} (${m.namba_muumini})</option>`).join('');
+  fillContribMembers();
+  if (typeof renderTreasurerWatoto === 'function') renderTreasurerWatoto();
   el('contrib-type').innerHTML = allContributionTypes.map(t => `<option value="${t.id}">${t.icon} ${t.name || t.jina}</option>`).join('');
   el('contrib-date').value = leo(); el('expense-date').value = leo(); el('jumla-tarehe').value = leo();
   if (el('benki-tarehe')) el('benki-tarehe').value = leo();
@@ -2112,7 +2144,7 @@ function loadTreasurerDashboard() {
   const pendingAhadi = allAhadi.filter(a => a.hali === 'pending').length + allAhadiMalipo.filter(a => a.hali === 'pending').length;
   el('treasurer-ahadi-count').textContent = pendingAhadi;
   el('treasurer-requests-list').innerHTML = pendingReqs.length ? pendingReqs.map(r => `<div class="card"><div class="card-title">🤲 OMBI LA MCHANGO</div><div class="finance-row"><span>${r.muumini_jina}</span><span>${r.aina_icon || ''} ${r.aina_jina} · ${formatMoney(r.kiasi)}</span></div>${r.maelezo_muumini ? `<div class="alert alert-info">${r.maelezo_muumini}</div>` : ''}<div style="display:flex;gap:10px;margin-top:12px;"><button class="btn btn-green btn-sm" onclick="approveRequest('${r.id}')">✅ Kubali</button><button class="btn btn-red btn-sm" onclick="rejectRequest('${r.id}')">❌ Kataa</button></div></div>`).join('') : '<div class="card" style="text-align:center;padding:40px;">Hakuna maombi yanayosubiri</div>';
-  el('history-list').innerHTML = allContributions.filter(c => c.hali !== 'pending').slice(0, 50).map(c => { const m = allMembers.find(x => x.id == c.muumini_id); const ap = allApprovals.find(a => a.id == c.approval_id); const approver = ap ? (ap.idhiniwa_na || '') : ''; return `<tr><td>${m ? m.jina_kamili : '—'}</td><td>${c.aina_icon || ''} ${c.aina_jina}</td><td><strong>${formatMoney(c.kiasi)}</strong></td><td>${formatDate(c.tarehe_mchango)}</td><td><span class="badge ${c.hali === 'approved' ? 'badge-green' : 'badge-red'}">${c.hali === 'approved' ? `✅ Imeidhinishwa${approver ? ' na ' + approver : ''}` : '❌ Imekataliwa'}</span></td></tr>`; }).join('');
+  el('history-list').innerHTML = allContributions.filter(c => c.hali === 'approved').slice(0, 100).map(c => { const m = memberById(c.muumini_id); const ap = allApprovals.find(a => a.id == c.approval_id); const approver = ap ? (ap.idhiniwa_na || '') : ''; return `<tr><td>${m ? m.jina_kamili : '—'}</td><td>${c.aina_icon || ''} ${c.aina_jina}</td><td><strong>${formatMoney(c.kiasi)}</strong></td><td>${formatDate(c.tarehe_mchango)}</td><td><span class="badge ${c.hali === 'approved' ? 'badge-green' : 'badge-red'}">${c.hali === 'approved' ? `✅ Imeidhinishwa${approver ? ' na ' + approver : ''}` : '❌ Imekataliwa'}</span></td><td style="white-space:nowrap;"><button class="btn btn-sm btn-outline" onclick="openEditContribution('${c.id}')">✏️</button> <button class="btn btn-sm btn-red" onclick="deleteContributionRecord('${c.id}')">🗑</button></td></tr>`; }).join('');
   renderMichangoRequestsList();
   renderTypeList(); renderJumlaAinaFields(); renderExpenseList(); renderJumlaHistoria(); renderMatumiziBaki();
   renderIbadaLeo('treasurer-leo-content'); renderTreasurerFedha('treasurer-fedha-content');
@@ -2175,13 +2207,99 @@ async function addContribution() {
   const date = el('contrib-date').value, amount = parseInt(el('contrib-amount').value), note = el('contrib-note').value.trim();
   if (!memberId || !typeId || !amount || amount <= 0) { el('contrib-alert').innerHTML = '<div class="alert alert-error">Chagua muumini, aina na kiasi sahihi</div>'; return; }
   const type = allContributionTypes.find(t => t.id === typeId);
-  const member = allMembers.find(m => m.id == memberId);
+  const member = memberById(memberId);
   showLoading(true);
-  const { data: approvalData } = await db.from('approvals').insert({ aina: 'contribution', kichwa: `${type.name || type.jina} - ${member.jina_kamili}`, muumini_id: parseInt(memberId), muumini_jina: member.jina_kamili, kiasi: amount, maelezo_ap: note, hali: 'pending', tarehe_mchango: date }).select();
-  await db.from('michango').insert({ muumini_id: parseInt(memberId), aina_id: typeId, aina_jina: type.name || type.jina, aina_icon: type.icon, kiasi: amount, tarehe_mchango: date, maelezo: note, hali: 'pending', approval_id: approvalData[0].id });
+  // Mweka Hazina anaingiza moja kwa moja — hakuna idhini ya Mchungaji; rekodi inakuwa 'approved' mara moja.
+  const { data: approvalData, error: apErr } = await db.from('approvals').insert({ aina: 'contribution', kichwa: `${type.name || type.jina} - ${member.jina_kamili}`, muumini_id: parseInt(memberId), muumini_jina: member.jina_kamili, kiasi: amount, maelezo_ap: note, hali: 'approved', tarehe_mchango: date, tarehe_approval: leo(), idhiniwa_na: 'Mweka Hazina' }).select();
+  if (apErr || !approvalData) { el('contrib-alert').innerHTML = '<div class="alert alert-error">❌ ' + ((apErr && apErr.message) || 'Imeshindwa kuhifadhi') + '</div>'; return; }
+  const { error } = await db.from('michango').insert({ muumini_id: parseInt(memberId), aina_id: typeId, aina_jina: type.name || type.jina, aina_icon: type.icon, kiasi: amount, tarehe_mchango: date, maelezo: note, hali: 'approved', approval_id: approvalData[0].id });
+  if (error) { el('contrib-alert').innerHTML = '<div class="alert alert-error">❌ ' + error.message + '</div>'; return; }
   await loadAllData(); loadTreasurerDashboard();
-  el('contrib-alert').innerHTML = '<div class="alert alert-success">✅ Mchango umehifadhiwa! Unasubiri idhini ya Mchungaji au Katibu.</div>';
+  el('contrib-alert').innerHTML = '<div class="alert alert-success">✅ Mchango umehifadhiwa na kuhesabiwa moja kwa moja.</div>';
   el('contrib-amount').value = ''; el('contrib-note').value = '';
+}
+
+// ---- Historia: rekebisha / futa mchango (Mweka Hazina) ----
+function openEditContribution(id) {
+  const c = allContributions.find(x => x.id == id); if (!c) return;
+  const m = memberById(c.muumini_id);
+  openModal('✏️ Rekebisha Mchango', `
+    <div class="alert alert-info" style="margin-bottom:12px;">${m ? m.jina_kamili : '—'}</div>
+    <div class="fg"><label>Aina ya Mchango</label><select class="fsel" id="ec-type">${allContributionTypes.map(t => `<option value="${t.id}" ${(t.name || t.jina) === c.aina_jina ? 'selected' : ''}>${t.icon} ${t.name || t.jina}</option>`).join('')}</select></div>
+    <div class="fg"><label>Tarehe</label><input type="date" class="fi" id="ec-date" value="${c.tarehe_mchango || leo()}"></div>
+    <div class="fg"><label>Kiasi (TZS)</label><input type="number" class="fi" id="ec-amount" value="${c.kiasi || 0}"></div>
+    <div class="fg"><label>Maelezo (hiari)</label><input type="text" class="fi" id="ec-note" value="${(c.maelezo || '').replace(/"/g, '&quot;')}"></div>
+    <div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="saveEditContribution('${c.id}')">💾 Hifadhi</button><button class="btn btn-outline" onclick="closeModal()">Ghairi</button></div>`);
+}
+async function saveEditContribution(id) {
+  const c = allContributions.find(x => x.id == id); if (!c) return;
+  const type = allContributionTypes.find(t => String(t.id) === el('ec-type').value);
+  const kiasi = parseInt(el('ec-amount').value), tarehe = el('ec-date').value, note = el('ec-note').value.trim();
+  if (!type || !kiasi || kiasi <= 0 || !tarehe) { toast('⚠️ Jaza aina, tarehe na kiasi sahihi'); return; }
+  const { error } = await db.from('michango').update({ aina_id: type.id, aina_jina: type.name || type.jina, aina_icon: type.icon, kiasi, tarehe_mchango: tarehe, maelezo: note }).eq('id', id);
+  if (error) { toast('❌ ' + error.message); return; }
+  if (c.approval_id) await db.from('approvals').update({ kiasi, tarehe_mchango: tarehe, kichwa: `${type.name || type.jina} - ${(memberById(c.muumini_id) || {}).jina_kamili || ''}` }).eq('id', c.approval_id);
+  closeModal(); await loadAllData(); loadTreasurerDashboard(); toast('✅ Mchango umerekebishwa');
+}
+async function deleteContributionRecord(id) {
+  const c = allContributions.find(x => x.id == id); if (!c) return;
+  if (!confirm('Futa mchango huu kabisa? Haiwezi kurudishwa.')) return;
+  const { error } = await db.from('michango').delete().eq('id', id);
+  if (error) { toast('❌ ' + error.message); return; }
+  if (c.approval_id) await db.from('approvals').delete().eq('id', c.approval_id);
+  await loadAllData(); loadTreasurerDashboard(); toast('🗑 Mchango umefutwa');
+}
+
+// ---- Watoto: Mweka Hazina anaongeza mtoto na kuingiza michango yake kama waumini wengine ----
+async function treasurerAddChild() {
+  const jina = el('tc-jina').value.trim(), mlezi = el('tc-mlezi').value.trim(), simu = el('tc-simu').value.trim(), jinsia = el('tc-jinsia').value;
+  const box = el('treasurer-add-child-alert');
+  if (!jina) { box.innerHTML = '<div class="alert alert-error">Jaza jina la mtoto</div>'; return; }
+  const { error } = await db.from('waumini').insert({
+    jina_kamili: jina, jinsia, nenosiri: Math.random().toString(36).slice(2, 10),
+    namba_muumini: generateMemberNumber(), hali: 'hai', tarehe_kujiunga: leo(),
+    ni_mtoto: true, jina_mlezi: mlezi || null, simu_mlezi: simu || null
+  });
+  if (error) {
+    box.innerHTML = '<div class="alert alert-error">❌ ' + error.message + (/ni_mtoto|jina_mlezi|simu_mlezi|column/i.test(error.message) ? '<br>Endesha faili la SQL <strong>muhimbili-watoto-migration.sql</strong> kwenye Supabase kwanza.' : '') + '</div>'; return;
+  }
+  box.innerHTML = `<div class="alert alert-success">✅ ${jina} ameongezwa kwenye orodha ya watoto. Sasa unaweza kuingiza michango yake kwenye tab ya ➕ Mchango.</div>`;
+  el('tc-jina').value = ''; el('tc-mlezi').value = ''; el('tc-simu').value = '';
+  await loadAllData(); loadTreasurerDashboard();
+}
+function renderTreasurerWatoto() {
+  const box = el('treasurer-watoto-list'); if (!box) return;
+  const q = (el('tc-search') ? el('tc-search').value : '').toLowerCase();
+  const list = allWatoto.filter(m => !q || (m.jina_kamili || '').toLowerCase().includes(q) || (m.jina_mlezi || '').toLowerCase().includes(q));
+  const cnt = el('tc-count'); if (cnt) cnt.textContent = allWatoto.length;
+  box.innerHTML = list.length ? list.map((m, i) => {
+    const jumla = allContributions.filter(c => c.muumini_id == m.id && c.hali === 'approved').reduce((t, c) => t + (c.kiasi || 0), 0);
+    return `<tr><td>${i + 1}</td><td><strong>${m.jina_kamili}</strong></td><td>${m.jina_mlezi || '—'}${m.simu_mlezi ? '<div style="font-size:11px;color:#6B7280;">' + m.simu_mlezi + '</div>' : ''}</td><td>${formatMoney(jumla)}</td><td><button class="btn btn-sm btn-red" onclick="deleteChild('${m.id}')">🗑</button></td></tr>`;
+  }).join('') : '<tr><td colspan="5" style="text-align:center;padding:24px;color:#6B7280;">Hakuna watoto waliosajiliwa</td></tr>';
+}
+async function deleteChild(id) {
+  const m = allWatoto.find(x => x.id == id); if (!m) return;
+  if (!confirm(`Futa ${m.jina_kamili} pamoja na michango yake yote? Haiwezi kurudishwa.`)) return;
+  const ids = allContributions.filter(c => c.muumini_id == id).map(c => c.approval_id).filter(Boolean);
+  await db.from('michango').delete().eq('muumini_id', id);
+  if (ids.length) await db.from('approvals').delete().in('id', ids);
+  await db.from('waumini').delete().eq('id', id);
+  await loadAllData(); loadTreasurerDashboard(); toast('🗑 Mtoto amefutwa');
+}
+
+// ---- Safisha rekodi zilizokataliwa/zilizofutwa (zisionekane tena kwa Mchungaji/Katibu) ----
+let _purgedRejected = false;
+async function purgeRejectedRecords() {
+  if (_purgedRejected) return; _purgedRejected = true;
+  const rej = allApprovals.filter(a => a.hali === 'rejected');
+  const rejM = allContributions.filter(c => c.hali === 'rejected');
+  if (!rej.length && !rejM.length) return;
+  try {
+    if (rejM.length) await db.from('michango').delete().eq('hali', 'rejected');
+    if (rej.length) await db.from('approvals').delete().eq('hali', 'rejected');
+    allApprovals = allApprovals.filter(a => a.hali !== 'rejected');
+    allContributions = allContributions.filter(c => c.hali !== 'rejected');
+  } catch (e) { console.warn('purge failed', e); }
 }
 
 let _f2ExtractedDate = '';
@@ -3045,7 +3163,7 @@ function renderUjenziTab(containerId) {
         <tbody>
           ${ujenziContribs.map(c=>`<tr>
             <td>${formatDate(c.tarehe_mchango)}</td>
-            <td>${(allMembers.find(m=>m.id===c.muumini_id)||{jina_kamili:'—'}).jina_kamili}</td>
+            <td>${(memberById(c.muumini_id)||{jina_kamili:'—'}).jina_kamili}</td>
             <td style="text-align:right;font-weight:600;color:#2F855A;">${formatMoney(c.kiasi)}</td>
           </tr>`).join('')}
         </tbody>
@@ -5571,13 +5689,13 @@ function ahrData() {
   const grp = {};
   const gget = (id, jina, simu, an) => { const k = id + '|' + an; return grp[k] || (grp[k] = { id, jina, simu, aina: an, ahadi: 0, kulipwa: 0, tarehe: '' }); };
   allRequests.filter(q => q.aina === 'contribution' && q.hali !== 'rejected' && q.aina_jina && (!aina || q.aina_jina === aina)).forEach(q => {
-    const m = allMembers.find(x => x.id == q.muumini_id);
+    const m = memberById(q.muumini_id);
     const g = gget(q.muumini_id, q.muumini_jina || (m ? m.jina_kamili : ''), (m && m.namba_simu) || q.muumini_simu || '', q.aina_jina);
     g.ahadi += q.kiasi || 0;
     const t = (q.created_at || '').slice(0, 10); if (t > g.tarehe) g.tarehe = t;
   });
   allContributions.filter(c => c.hali === 'approved' && c.aina_jina && (!aina || c.aina_jina === aina)).forEach(c => {
-    const m = allMembers.find(x => x.id == c.muumini_id);
+    const m = memberById(c.muumini_id);
     const g = gget(c.muumini_id, m ? m.jina_kamili : '—', (m && m.namba_simu) || '', c.aina_jina);
     g.kulipwa += c.kiasi || 0;
     if ((c.tarehe_mchango || '') > g.tarehe) g.tarehe = c.tarehe_mchango;
