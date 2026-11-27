@@ -1057,6 +1057,7 @@ td{padding:12px;font-size:13px;border-bottom:1px solid #E2E8F0;}
             <input type="number" class="fi" id="bajeti-mwaka" placeholder="2026" min="2020" max="2050">
           </div>
           <button class="btn btn-primary" onclick="loadBajetiMwaka()">📊 Pakia / Anza Bajeti</button>
+          <button class="btn btn-outline" onclick="openMoveBajetiYear()">📅 Hamisha Mwaka</button>
         </div>
       </div>
       <!-- Content shown after year is selected -->
@@ -6438,6 +6439,52 @@ async function deleteBajetiItem(id, aina) {
   renderBajetiSummary();
 }
 
+
+// ---- Rekebisha kipengele cha bajeti (kichwa, kiasi, mwaka) ----
+function openEditBajeti(id) {
+  const b = allBajeti.find(x => x.id == id); if (!b) return;
+  openModal('✏️ Rekebisha Kipengele cha Bajeti', `
+    <div class="alert alert-info" style="margin-bottom:12px;">${b.aina === 'mapato' ? '📈 Makadirio ya Mapato' : '💸 Makadirio ya Matumizi'}</div>
+    <div class="fg"><label>Kichwa</label><input type="text" class="fi" id="eb-kichwa" value="${(b.kichwa || '').replace(/"/g, '&quot;')}"></div>
+    <div class="fg"><label>Kiasi cha Makadirio (TZS)</label><input type="number" class="fi" id="eb-kiasi" value="${b.kiasi_makadirio || 0}"></div>
+    <div class="fg"><label>Mwaka wa Bajeti</label><input type="number" class="fi" id="eb-mwaka" value="${b.mwaka}" min="2020" max="2050"></div>
+    <div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="saveEditBajeti('${b.id}')">💾 Hifadhi</button><button class="btn btn-outline" onclick="closeModal()">Ghairi</button></div>`);
+}
+async function saveEditBajeti(id) {
+  const b = allBajeti.find(x => x.id == id); if (!b) return;
+  const kichwa = el('eb-kichwa').value.trim(), kiasi = parseInt(el('eb-kiasi').value), mwaka = parseInt(el('eb-mwaka').value);
+  if (!kichwa || !(kiasi >= 0) || isNaN(kiasi) || !mwaka || mwaka < 2000 || mwaka > 2100) { toast('⚠ Jaza kichwa, kiasi na mwaka sahihi'); return; }
+  const { error } = await db.from('bajeti_mwaka').update({ kichwa, kiasi_makadirio: kiasi, mwaka }).eq('id', id);
+  if (error) { toast('❌ ' + error.message); return; }
+  closeModal();
+  if (mwaka !== bajetiCurrentMwaka) { allBajeti = allBajeti.filter(x => x.id != id); toast('✅ Imehamishiwa mwaka ' + mwaka); }
+  else { b.kichwa = kichwa; b.kiasi_makadirio = kiasi; toast('✅ Imerekebishwa'); }
+  renderBajetiMapato(); renderBajetiMatumizi(); renderBajetiSummary();
+}
+// ---- Hamisha makadirio yote ya mwaka mmoja kwenda mwaka mwingine (mfano 2026 -> 2027) ----
+function openMoveBajetiYear() {
+  const from = bajetiCurrentMwaka || parseInt(el('bajeti-mwaka').value) || new Date().getFullYear();
+  openModal('📅 Hamisha Makadirio ya Bajeti', `
+    <div style="font-size:14px;color:#4A5568;margin-bottom:12px;">Makadirio yote ya mapato na matumizi ya mwaka mmoja yatahamishiwa mwaka mwingine.</div>
+    <div class="fg"><label>Kutoka Mwaka</label><input type="number" class="fi" id="mv-from" value="${from}"></div>
+    <div class="fg"><label>Kwenda Mwaka</label><input type="number" class="fi" id="mv-to" value="${from + 1}"></div>
+    <div style="display:flex;gap:8px;"><button class="btn btn-primary" style="flex:1;" onclick="doMoveBajetiYear()">📅 Hamisha</button><button class="btn btn-outline" onclick="closeModal()">Ghairi</button></div>`);
+}
+async function doMoveBajetiYear() {
+  const from = parseInt(el('mv-from').value), to = parseInt(el('mv-to').value);
+  if (!from || !to || from === to || to < 2000 || to > 2100) { toast('⚠ Weka miaka miwili tofauti na sahihi'); return; }
+  const { data: rows, error: e1 } = await db.from('bajeti_mwaka').select('id').eq('mwaka', from);
+  if (e1) { toast('❌ ' + e1.message); return; }
+  if (!rows || !rows.length) { toast('Hakuna makadirio ya mwaka ' + from); return; }
+  if (!confirm(`Hamisha vipengele ${rows.length} vya bajeti kutoka ${from} kwenda ${to}?`)) return;
+  const { error } = await db.from('bajeti_mwaka').update({ mwaka: to }).eq('mwaka', from);
+  if (error) { toast('❌ ' + error.message); return; }
+  closeModal();
+  el('bajeti-mwaka').value = to;
+  await loadBajetiMwaka();
+  toast(`✅ Vipengele ${rows.length} vimehamishiwa mwaka ${to}`);
+}
+
 function renderBajetiMapato() {
   const cont = el('bajeti-mapato-list'); if (!cont) return;
   const items = allBajeti.filter(b => b.aina === 'mapato');
@@ -6457,6 +6504,7 @@ function renderBajetiMapato() {
         <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#2F855A;">${formatMoney(b.kiasi_makadirio)}</div>
         <div style="font-size:11px;color:#6B7280;">Makadirio</div>
       </div>
+      <button class="btn btn-sm btn-outline" onclick="openEditBajeti(${b.id})" title="Rekebisha">✏️</button>
       <button class="btn btn-sm btn-red" onclick="deleteBajetiItem(${b.id},'mapato')" title="Futa">🗑</button>
     </div>`;
   }).join('');
@@ -6486,6 +6534,7 @@ function renderBajetiMatumizi() {
         <div style="font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:700;color:#B83B3B;">${formatMoney(b.kiasi_makadirio)}</div>
         <div style="font-size:11px;color:#6B7280;">Makadirio</div>
       </div>
+      <button class="btn btn-sm btn-outline" onclick="openEditBajeti(${b.id})" title="Rekebisha">✏️</button>
       <button class="btn btn-sm btn-red" onclick="deleteBajetiItem(${b.id},'matumizi')" title="Futa">🗑</button>
     </div>`;
   }).join('');
